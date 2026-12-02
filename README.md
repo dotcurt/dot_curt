@@ -29,6 +29,7 @@ Curtis.
 - [EXTENSIONS.md](EXTENSIONS.md) — the named-extension registry
 - [CAPABILITIES.md](CAPABILITIES.md) — ecosystem audit: who reads/writes, what passes
 - [conformance/](conformance/) — executable conformance vectors (L1–L4)
+- [Discord community](https://discord.gg/Us3b2uDS7U) — help, feedback, release announcements
 
 Spec site: [dotcurt.org](https://dotcurt.org/), served by Cloudflare Pages
 (`dotcurt-site` project). Pushes deploy via
