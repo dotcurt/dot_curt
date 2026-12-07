@@ -264,6 +264,11 @@
 		}
 		.install button:hover { color: var(--ochre-700); border-color: var(--ochre-700); }
 
+		.install-note { margin: 1.25rem 0 0.625rem; }
+		@media (max-width: 40rem) {
+			.install { flex-wrap: wrap; row-gap: 0.5rem; }
+		}
+
 		/* ---- the folder: this site's signature container ---- */
 
 		.folder { position: relative; max-width: 34rem; margin-top: 1.5rem; }
