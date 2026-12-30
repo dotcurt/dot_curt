@@ -35,6 +35,20 @@ on:
       - 'CAPABILITIES.md'
       - 'CHANGELOG.md'
       - '.github/workflows/deploy-site.yml'
+  pull_request:
+    # Branch protection on main (strict, enforce_admins) requires the
+    # "site" and "docs-qa" contexts on every PR. They used to report
+    # only when a branch push happened to match the push paths filter
+    # above — a root-manifest dependabot PR (package.json/lock only)
+    # never matches, so those PRs sat in mergeable_state=blocked with
+    # "expected" checks that could never run (E-026). Deliberately NO
+    # paths filter here: the required contexts apply to all PRs to main.
+    # Deploy behavior is unchanged in shape: same-repo PRs deploy a
+    # branch preview exactly like branch pushes already do (this is the
+    # branch-per-preview design); fork PRs see no CF token and skip
+    # deploy. Production aliases only move on main pushes. notify stays
+    # main-push-only (ref_name != 'main' on pull_request events).
+    branches: [main]
   workflow_dispatch:
 
 permissions:
